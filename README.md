@@ -215,7 +215,7 @@ chmod +x setup.sh
 Dipende da:
 - Connessione internet
 - Qualità/formato scelto
-- Server YouTube
+- Server della piattaforma (YouTube, Facebook, Instagram, TikTok)
 - Carico CPU (conversione audio)
 
 **Tempi medi:**
@@ -223,12 +223,13 @@ Dipende da:
 - 1080p MP4: 5-10 minuti
 - MP3 320kbps: 1-3 minuti
 
-## ⚠️ Note Legali
+## ⚠️ Note Legali e Disclaimer
 
-- Usa solo per contenuti che hai diritto di scaricare
-- Rispetta i diritti d'autore
-- La qualità dipende dalle opzioni disponibili su YouTube
-- Questo software è fornito "così com'è"
+- **Uso personale ed educativo**: questo software è destinato esclusivamente ad uso personale ed educativo.
+- **Diritti d'autore**: scarica solo contenuti di tua proprietà, di pubblico dominio, con licenza Creative Commons o per i quali hai l'autorizzazione del titolare dei diritti. È vietata la redistribuzione o l'uso commerciale non autorizzato.
+- **Termini di Servizio (ToS)**: l'utente è responsabile del rispetto dei Termini di Servizio delle piattaforme supportate (YouTube, Facebook, Instagram, TikTok).
+- **Nessun aggiramento DRM**: questo strumento non aggira sistemi DRM, paywall o contenuti privati/protetti.
+- **Nessuna garanzia**: questo software è fornito "così com'è" ("as is"), senza garanzie di alcun tipo. L'autore non si assume responsabilità per usi impropri.
 
 ## 🔗 Link Utili
 
