@@ -108,7 +108,7 @@ const char* get_platform_name(Platform platform) {
         case PLATFORM_FACEBOOK:  return "Facebook";
         case PLATFORM_INSTAGRAM: return "Instagram";
         case PLATFORM_TIKTOK:    return "TikTok";
-        default:                 return "Altro / Generico";
+        default:                 return "Other / Generic";
     }
 }
 
@@ -147,44 +147,44 @@ void display_main_menu() {
     printf("  |  SOCIAL MEDIA DOWNLOADER v2.1                |\n");
     printf("  |  YouTube | Facebook | Instagram | TikTok     |\n");
     printf("  +==============================================+\n\n");
-    printf("  Scegli il tipo di download:\n\n");
+    printf("  Choose download type:\n\n");
     printf("    [1] VIDEO (mp4/webm/avi/mov)\n");
     printf("    [2] AUDIO (mp3/m4a/wav/opus/flac)\n");
-    printf("    [3] Esci\n\n");
-    printf("  > Opzione: ");
+    printf("    [3] Exit\n\n");
+    printf("  > Option: ");
 }
 
 void display_video_menu() {
     printf("\n");
     printf("  +==========================================+\n");
-    printf("  |  Scegli formato VIDEO                  |\n");
+    printf("  |  Choose VIDEO format                     |\n");
     printf("  +==========================================+\n\n");
-    printf("    [1] MP4  (Compatibile universale)\n");
-    printf("    [2] WEBM (Alta qualita')\n");
+    printf("    [1] MP4  (Universal compatibility)\n");
+    printf("    [2] WEBM (High quality)\n");
     printf("    [3] AVI  (Legacy/DVD)\n");
     printf("    [4] MOV  (macOS)\n");
-    printf("    [5] Indietro\n\n");
-    printf("  > Opzione: ");
+    printf("    [5] Back\n\n");
+    printf("  > Option: ");
 }
 
 void display_audio_menu() {
     printf("\n");
     printf("  +==========================================+\n");
-    printf("  |  Scegli formato AUDIO                  |\n");
+    printf("  |  Choose AUDIO format                     |\n");
     printf("  +==========================================+\n\n");
-    printf("    [1] MP3  (Standard - universale)\n");
+    printf("    [1] MP3  (Standard - universal)\n");
     printf("    [2] M4A  (Apple/iTunes)\n");
     printf("    [3] WAV  (Lossless - editing)\n");
-    printf("    [4] OPUS (Compresso moderno)\n");
-    printf("    [5] FLAC (Premium - senza perdita)\n");
-    printf("    [6] Indietro\n\n");
-    printf("  > Opzione: ");
+    printf("    [4] OPUS (Modern compressed)\n");
+    printf("    [5] FLAC (Lossless - premium)\n");
+    printf("    [6] Back\n\n");
+    printf("  > Option: ");
 }
 
 void display_quality_menu(int is_video) {
     printf("\n");
     printf("  +==========================================+\n");
-    printf("  |  Scegli QUALITA'/RISOLUZIONE           |\n");
+    printf("  |  Choose QUALITY / RESOLUTION             |\n");
     printf("  +==========================================+\n\n");
     if (is_video) {
         printf("    [1] BEST    (4K/HDR - 500MB-2GB)\n");
@@ -197,8 +197,8 @@ void display_quality_menu(int is_video) {
         printf("    [3] MEDIUM  (192 kbps)\n");
         printf("    [4] LOW     (128 kbps)\n");
     }
-    printf("    [5] Indietro\n\n");
-    printf("  > Opzione: ");
+    printf("    [5] Back\n\n");
+    printf("  > Option: ");
 }
 
 int get_user_choice() {
@@ -213,7 +213,7 @@ int get_user_choice() {
 
 
 void get_url(char *url, size_t max_len) {
-    printf("\n  > Incolla l'URL (YouTube / Facebook / Instagram / TikTok): ");
+    printf("\n  > Paste URL (YouTube / Facebook / Instagram / TikTok): ");
     if (fgets(url, max_len, stdin) != NULL) {
         size_t len = strlen(url);
         if (len > 0 && url[len-1] == '\n') {
@@ -273,8 +273,8 @@ void download_video(const char *url, Platform platform, VideoFormatChoice format
     create_platform_directory(platform);
     build_platform_dir(platform, target_dir, sizeof(target_dir));
 
-    printf("\n  > Download del video da %s in corso...\n", get_platform_name(platform));
-    printf("  Cartella: %s | Formato: %s\n\n", target_dir, ext);
+    printf("\n  > Downloading video from %s...\n", get_platform_name(platform));
+    printf("  Folder: %s | Format: %s\n\n", target_dir, ext);
 
     snprintf(command, sizeof(command),
         "yt-dlp -f \"%s\" %s %s -o \"%s%s%%(title).80s [%%(id)s].%%(ext)s\" \"%s\"",
@@ -283,9 +283,9 @@ void download_video(const char *url, Platform platform, VideoFormatChoice format
     int result = system(command);
 
     if (result == 0) {
-        printf("\n  [OK] Video scaricato con successo in '%s%s'\n", target_dir, PATHSEP);
+        printf("\n  [OK] Video downloaded successfully to '%s%s'\n", target_dir, PATHSEP);
     } else {
-        printf("\n  [ERRORE] Errore durante il download. Verifica l'URL o che il contenuto sia pubblico.\n");
+        printf("\n  [ERROR] Download failed. Check the URL or ensure the content is public.\n");
     }
 }
 
@@ -298,8 +298,8 @@ void download_audio(const char *url, Platform platform, AudioFormatChoice format
     create_platform_directory(platform);
     build_platform_dir(platform, target_dir, sizeof(target_dir));
 
-    printf("\n  > Download e conversione dell'audio da %s in corso...\n", get_platform_name(platform));
-    printf("  Cartella: %s | Qualita': %s kbps | Formato: %s\n\n", target_dir, quality_str, ext);
+    printf("\n  > Downloading and converting audio from %s...\n", get_platform_name(platform));
+    printf("  Folder: %s | Quality: %s kbps | Format: %s\n\n", target_dir, quality_str, ext);
 
     if (format == AUDIO_FLAC) {
         snprintf(command, sizeof(command),
@@ -316,9 +316,9 @@ void download_audio(const char *url, Platform platform, AudioFormatChoice format
     int result = system(command);
 
     if (result == 0) {
-        printf("\n  [OK] Audio scaricato con successo in '%s%s'\n", target_dir, PATHSEP);
+        printf("\n  [OK] Audio downloaded successfully to '%s%s'\n", target_dir, PATHSEP);
     } else {
-        printf("\n  [ERRORE] Errore durante il download. Verifica l'URL o la connessione.\n");
+        printf("\n  [ERROR] Download failed. Check the URL or your internet connection.\n");
     }
 }
 
@@ -326,7 +326,7 @@ void display_downloaded_files(Platform platform) {
     char target_dir[MAX_PATH_LEN];
     build_platform_dir(platform, target_dir, sizeof(target_dir));
 
-    printf("\n  [FILES] File scaricati in '%s%s':\n", target_dir, PATHSEP);
+    printf("\n  [FILES] Downloaded files in '%s%s':\n", target_dir, PATHSEP);
     printf("  ===================================================\n");
 
     char command[BUFFER_SIZE];
@@ -352,7 +352,7 @@ void handle_video_download(const char *url, Platform platform) {
         }
         
         if (format_choice < 1 || format_choice > 4) {
-            printf("\n  [ERRORE] Opzione non valida. Riprova.\n");
+            printf("\n  [ERROR] Invalid option. Try again.\n");
             SLEEP(2);
             continue;
         }
@@ -368,7 +368,7 @@ void handle_video_download(const char *url, Platform platform) {
             }
             
             if (quality_choice < 1 || quality_choice > 4) {
-                printf("\n  [ERRORE] Opzione non valida. Riprova.\n");
+                printf("\n  [ERROR] Invalid option. Try again.\n");
                 SLEEP(2);
                 continue;
             }
@@ -376,7 +376,7 @@ void handle_video_download(const char *url, Platform platform) {
             download_video(url, platform, (VideoFormatChoice)format_choice, (QualityChoice)quality_choice);
             display_downloaded_files(platform);
             
-            printf("\n  > Premi INVIO per continuare...\n");
+            printf("\n  > Press ENTER to continue...\n");
             getchar();
             break;
         }
@@ -397,7 +397,7 @@ void handle_audio_download(const char *url, Platform platform) {
         }
         
         if (format_choice < 1 || format_choice > 5) {
-            printf("\n  [ERRORE] Opzione non valida. Riprova.\n");
+            printf("\n  [ERROR] Invalid option. Try again.\n");
             SLEEP(2);
             continue;
         }
@@ -413,7 +413,7 @@ void handle_audio_download(const char *url, Platform platform) {
             }
             
             if (quality_choice < 1 || quality_choice > 4) {
-                printf("\n  [ERRORE] Opzione non valida. Riprova.\n");
+                printf("\n  [ERROR] Invalid option. Try again.\n");
                 SLEEP(2);
                 continue;
             }
@@ -421,7 +421,7 @@ void handle_audio_download(const char *url, Platform platform) {
             download_audio(url, platform, (AudioFormatChoice)format_choice, (QualityChoice)quality_choice);
             display_downloaded_files(platform);
             
-            printf("\n  > Premi INVIO per continuare...\n");
+            printf("\n  > Press ENTER to continue...\n");
             getchar();
             break;
         }
@@ -445,14 +445,14 @@ int main() {
     printf("  |  Windows | Linux | macOS                     |\n");
     printf("  +==============================================+\n");
     
-    printf("\n  Requisiti di Sistema:\n");
+    printf("\n  System Requirements:\n");
     printf("    - yt-dlp (downloader)\n");
-    printf("    - ffmpeg (conversione audio)\n");
-    printf("    - Connessione internet attiva\n");
-    printf("\n  Suggerimento: Esegui 'setup.sh' (Linux/Mac)");
-    printf(" o 'setup.bat' (Windows)\n");
-    printf("     per installare le dipendenze automaticamente.\n");
-    printf("\n  > Premi INVIO per continuare...\n");
+    printf("    - ffmpeg (audio/video conversion)\n");
+    printf("    - Active internet connection\n");
+    printf("\n  Tip: Run 'setup.sh' (Linux/macOS)");
+    printf(" or 'setup.bat' (Windows)\n");
+    printf("     to install dependencies automatically.\n");
+    printf("\n  > Press ENTER to continue...\n");
     getchar();
     
     while (1) {
@@ -464,13 +464,13 @@ int main() {
             clear_screen();
             printf("\n");
             printf("  +==========================================+\n");
-            printf("  |  Arrivederci e grazie!                 |\n");
+            printf("  |  Goodbye! Thanks for using the app!      |\n");
             printf("  +==========================================+\n\n");
             break;
         }
         
         if (main_choice < 1 || main_choice > 3) {
-            printf("\n  [ERRORE] Opzione non valida. Riprova.\n");
+            printf("\n  [ERROR] Invalid option. Try again.\n");
             SLEEP(2);
             continue;
         }
@@ -479,18 +479,18 @@ int main() {
         get_url(url, sizeof(url));
         
         if (strlen(url) == 0) {
-            printf("\n  [ERRORE] URL non valido.\n");
+            printf("\n  [ERROR] Invalid URL.\n");
             SLEEP(2);
             continue;
         }
 
         Platform platform = detect_platform(url);
         if (platform == PLATFORM_OTHER) {
-            printf("\n  [AVVISO] Piattaforma non riconosciuta (supportati: YouTube, Facebook, Instagram, TikTok).\n");
-            printf("  Tentativo di download in '%s%sother'...\n", DOWNLOADS_DIR, PATHSEP);
+            printf("\n  [WARNING] Unrecognized platform (supported: YouTube, Facebook, Instagram, TikTok).\n");
+            printf("  Attempting download to '%s%sother'...\n", DOWNLOADS_DIR, PATHSEP);
             SLEEP(1);
         } else {
-            printf("\n  [INFO] Piattaforma rilevata: %s (cartella: %s%s%s)\n",
+            printf("\n  [INFO] Detected platform: %s (folder: %s%s%s)\n",
                    get_platform_name(platform), DOWNLOADS_DIR, PATHSEP, get_platform_folder(platform));
             SLEEP(1);
         }

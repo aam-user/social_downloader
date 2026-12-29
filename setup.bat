@@ -12,93 +12,90 @@ echo   ╚═══════════════════════�
 echo.
 
 REM Check Python
-echo   ⏳ Verifica Python3...
+echo   ⏳ Checking Python3...
 python --version >nul 2>&1
 if errorlevel 1 (
-    echo   ❌ Python non trovato!
+    echo   ❌ Python not found!
     echo.
-    echo   Opzioni di installazione:
-    echo   1. Scarica da: https://www.python.org/
-    echo   2. Usa Windows Package Manager: winget install python
-    echo   3. Usa Chocolatey: choco install python
+    echo   Installation options:
+    echo   1. Download from: https://www.python.org/
+    echo   2. Use Windows Package Manager: winget install Python.Python.3.12
+    echo   3. Use Chocolatey: choco install python
     echo.
     pause
     exit /b 1
 )
 for /f "tokens=*" %%i in ('python --version 2^>^&1') do set PYTHON_VER=%%i
-echo   ✅ %PYTHON_VER% trovato
+echo   ✅ %PYTHON_VER% found
 echo.
 
 REM Install yt-dlp
-echo   ⏳ Installazione di yt-dlp...
+echo   ⏳ Installing yt-dlp...
 pip install -U yt-dlp >nul 2>&1
 if errorlevel 1 (
-    echo   ❌ Errore nell'installazione di yt-dlp
+    echo   ❌ Error installing yt-dlp
     pause
     exit /b 1
 )
-echo   ✅ yt-dlp installato
+echo   ✅ yt-dlp installed
 echo.
 
 REM Check ffmpeg
-echo   ⏳ Verifica ffmpeg...
+echo   ⏳ Checking ffmpeg...
 ffmpeg -version >nul 2>&1
 if errorlevel 1 (
-    echo   ❌ ffmpeg non trovato. Installazione...
+    echo   ❌ ffmpeg not found!
     echo.
-    echo   Opzioni di installazione:
-    echo   1. Chocolatey: choco install ffmpeg
-    echo   2. Windows Package Manager: winget install ffmpeg
-    echo   3. Scarica da: https://ffmpeg.org/download.html
+    echo   Installation options:
+    echo   1. Windows Package Manager: winget install Gyan.FFmpeg
+    echo   2. Chocolatey: choco install ffmpeg
+    echo   3. Download from: https://ffmpeg.org/download.html
     echo.
-    echo   ⏳ Provo ad installare via pip (ffmpeg-python)...
-    pip install ffmpeg-python >nul 2>&1
 ) else (
     for /f "tokens=*" %%i in ('ffmpeg -version 2^>^&1 ^| findstr /r "ffmpeg version"') do set FFMPEG_VER=%%i
-    echo   ✅ ffmpeg trovato: !FFMPEG_VER!
+    echo   ✅ ffmpeg found: !FFMPEG_VER!
 )
 echo.
 
 REM Check/Install GCC
-echo   ⏳ Verifica GCC...
+echo   ⏳ Checking GCC...
 gcc --version >nul 2>&1
 if errorlevel 1 (
-    echo   ❌ GCC non trovato!
+    echo   ❌ GCC not found!
     echo.
-    echo   Installazione opzioni:
-    echo   1. Chocolatey: choco install gcc
-    echo   2. MinGW: Scarica da https://www.mingw-w64.org/
-    echo   3. Windows Package Manager: winget install mingw
+    echo   Installation options:
+    echo   1. Windows Package Manager: winget install BrechtSanders.WinLibs.POSIX.UCRT
+    echo   2. Chocolatey: choco install mingw
+    echo   3. MinGW-w64: https://www.mingw-w64.org/
     echo.
     pause
     exit /b 1
 ) else (
     for /f "tokens=*" %%i in ('gcc --version 2^>^&1 ^| findstr /r "gcc"') do set GCC_VER=%%i
-    echo   ✅ GCC trovato: !GCC_VER!
+    echo   ✅ GCC found: !GCC_VER!
 )
 echo.
 
 REM Compile
-echo   ⏳ Compilazione del programma...
+echo   ⏳ Compiling program...
 if exist social_downloader.exe (
     del social_downloader.exe
 )
 gcc -Wall -Wextra -std=c99 -O2 -o social_downloader.exe src\social_downloader.c >nul 2>&1
 if errorlevel 1 (
-    echo   ❌ Errore di compilazione
+    echo   ❌ Compilation error
     pause
     exit /b 1
 ) else (
-    echo   ✅ Compilazione completata!
+    echo   ✅ Compilation complete!
 )
 echo.
 
-echo   ╔════════════════════════════════════════╗
-echo   ║       ✨ Setup completato! 🎉         ║
-echo   ╚════════════════════════════════════════╝
+echo   ╔══════════════════════════════════════════╗
+echo   ║       ✨ Setup complete! 🎉              ║
+echo   ╚══════════════════════════════════════════╝
 echo.
-echo   🚀 Avvia con: social_downloader.exe
-echo   📁 I download saranno salvati in: downloads\
+echo   🚀 Run with: social_downloader.exe
+echo   📁 Downloads will be saved in: downloads\
 echo.
 pause
-

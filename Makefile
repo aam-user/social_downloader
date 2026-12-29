@@ -23,19 +23,19 @@ all: $(TARGET)
 $(TARGET): $(OBJ)
 	@echo "🔗 Linking..."
 	$(CC) $(CFLAGS) -o $(TARGET) $(OBJ)
-	@echo "✅ Build completato: $(TARGET)"
+	@echo "✅ Build complete: $(TARGET)"
 
 $(OBJ): $(SRC)
 	@echo "📝 Compiling..."
 	$(CC) $(CFLAGS) -c $(SRC) -o $(OBJ)
 
 clean:
-	@echo "🧹 Pulizia..."
+	@echo "🧹 Cleaning..."
 	rm -f $(OBJ) $(TARGET) social_downloader.exe
-	@echo "✅ Pulizia completata"
+	@echo "✅ Clean complete"
 
 setup:
-	@echo "🚀 Setup automatico..."
+	@echo "🚀 Running automated setup..."
 ifeq ($(OS),Windows_NT)
 	setup.bat
 else
@@ -47,15 +47,15 @@ help:
 	@echo "║  Social Media Downloader v2.1 - Makefile ║"
 	@echo "╚══════════════════════════════════════════╝"
 	@echo ""
-	@echo "Targets disponibili:"
-	@echo "  make               - Compila il programma"
-	@echo "  make clean         - Rimuove file compilati"
-	@echo "  make setup         - Installa dipendenze"
-	@echo "  make help          - Mostra questo aiuto"
+	@echo "Available targets:"
+	@echo "  make               - Compile the program"
+	@echo "  make clean         - Remove compiled files"
+	@echo "  make setup         - Install dependencies"
+	@echo "  make help          - Show this help"
 	@echo ""
-	@echo "Uso rapido:"
+	@echo "Quick usage:"
 	@echo "  make                 # Build"
-	@echo "  ./social_downloader  # Esegui (Linux/macOS)"
-	@echo "  social_downloader.exe # Esegui (Windows)"
+	@echo "  ./social_downloader  # Run (Linux/macOS)"
+	@echo "  social_downloader.exe # Run (Windows)"
 	@echo ""
 

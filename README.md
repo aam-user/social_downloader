@@ -1,47 +1,45 @@
 # Social Media Downloader v2.1 - Cross-Platform Edition
 
-🎥 Una moderna app CLI in C per scaricare video e audio da **YouTube**, **Facebook**, **Instagram** e **TikTok** con supporto multipiattaforma.
+🎥 A modern C CLI application to download video and audio from **YouTube**, **Facebook**, **Instagram**, and **TikTok** with cross-platform support.
 
-## ✨ Novità nella v2.1
+## ✨ What's New in v2.1
 
-- ✅ **Multipiattaforma social**: Supporto per **YouTube**, **Facebook**, **Instagram** e **TikTok**
-- ✅ **Rilevamento automatico dall'URL**: Riconosce il social dal link incollato
-- ✅ **Organizzazione automatica**: Salva i file in `downloads/youtube/`, `downloads/facebook/`, `downloads/instagram/`, `downloads/tiktok/`
+- ✅ **Multi-platform support**: Download from **YouTube**, **Facebook**, **Instagram**, and **TikTok**
+- ✅ **Automatic URL detection**: Automatically detects the platform from the pasted link
+- ✅ **Organized downloads**: Saves files into `downloads/youtube/`, `downloads/facebook/`, `downloads/instagram/`, and `downloads/tiktok/`
 - ✅ **Cross-platform**: Windows, Linux, macOS
-- ✅ **Installazione automatica**: Download automatico di yt-dlp e ffmpeg
-- ✅ **Molteplici formati**:
+- ✅ **Automated setup**: Installs `yt-dlp` and `ffmpeg` dependencies
+- ✅ **Multiple formats**:
   - 🎬 Video: MP4, WEBM, AVI, MOV
   - 🎵 Audio: MP3, M4A, WAV, OPUS, FLAC
-- ✅ **Controllo qualità/risoluzione**: BEST, HIGH, MEDIUM, LOW
+- ✅ **Quality & resolution control**: BEST, HIGH, MEDIUM, LOW
 
-## 🎯 Funzionalità
+## 🎯 Features
 
 ### Video
-- MP4 (Compatibile)
-- WEBM (Alta Qualità)
+- MP4 (Universal compatibility)
+- WEBM (High quality)
 - AVI (Legacy)
 - MOV (macOS)
-- Risoluzione: 4K/1080p/720p/480p
+- Resolution: 4K / 1080p / 720p / 480p
 
 ### Audio
 - MP3 (Standard)
 - M4A (Apple)
 - WAV (Lossless)
-- OPUS (Compresso)
-- FLAC (Premium)
+- OPUS (Modern compressed)
+- FLAC (Lossless)
 - Bitrate: 320kbps / 256kbps / 192kbps / 128kbps
 
-## 📋 Prerequisiti
+## 📋 OS-Specific Guides
 
-## 📋 Guide per Sistema Operativo
+Choose the guide for your operating system (what to download, how to install, and how to run):
 
-Scegli la guida per il tuo sistema operativo (cosa scaricare, come installare e come avviare):
+- 🪟 **[Windows](WINDOWS.md)** — Full guide (`winget` / `choco`, `setup.bat`, `social_downloader.exe`)
+- 🐧 **[Linux (Debian / Ubuntu / Fedora / Arch)](LINUX.md)** — Full guide (`apt` / `dnf` / `pacman`, `setup.sh`, `./social_downloader`)
+- 🍎 **[macOS](MACOS.md)** — Full guide (Homebrew, Xcode Tools, `setup.sh`, `./social_downloader`)
 
-- 🪟 **[Windows](WINDOWS.md)** — Guida completa (`winget` / `choco`, `setup.bat`, `social_downloader.exe`)
-- 🐧 **[Linux (Debian / Ubuntu / Fedora / Arch)](LINUX.md)** — Guida completa (`apt` / `dnf` / `pacman`, `setup.sh`, `./social_downloader`)
-- 🍎 **[macOS](MACOS.md)** — Guida completa (Homebrew, Xcode Tools, `setup.sh`, `./social_downloader`)
-
-### Avvio rapido
+### Quick Start
 
 #### Windows
 ```cmd
@@ -54,9 +52,9 @@ chmod +x setup.sh
 ./setup.sh
 ```
 
-## 🔧 Compilazione Manuale
+## 🔧 Manual Compilation
 
-### Linux/macOS
+### Linux / macOS
 ```bash
 make clean
 make
@@ -67,9 +65,9 @@ make
 gcc -Wall -Wextra -std=c99 -O2 -o social_downloader.exe src\social_downloader.c
 ```
 
-## 🚀 Utilizzo
+## 🚀 Usage
 
-### Linux/macOS
+### Linux / macOS
 ```bash
 ./social_downloader
 ```
@@ -79,80 +77,80 @@ gcc -Wall -Wextra -std=c99 -O2 -o social_downloader.exe src\social_downloader.c
 social_downloader.exe
 ```
 
-## 📊 Flusso di Utilizzo
+## 📊 Usage Flow
 
 ```
 ┏━━━━━━━━━━━━━━━━━━━┓
-┃ MENU PRINCIPALE  ┃
-├────────────────────┤
-┃ [1] VIDEO          ┃  ──→ [Formato] ──→ [Qualità]
-┃ [2] AUDIO          ┃  ──→ [Formato] ──→ [Qualità]
-┃ [3] ESCI           ┃
+┃    MAIN MENU      ┃
+├───────────────────┤
+┃ [1] VIDEO         ┃  ──→ [Format] ──→ [Quality]
+┃ [2] AUDIO         ┃  ──→ [Format] ──→ [Quality]
+┃ [3] EXIT          ┃
 ┗━━━━━━━━━━━━━━━━━━━┛
 ```
 
-### Esempio: Scaricare VIDEO in 1080p
+### Example: Download VIDEO in 1080p
 
-1. Avvia: `./social_downloader`
-2. Scegli `[1] VIDEO`
-3. Incolla URL (YouTube, Facebook, Instagram o TikTok)
-4. Scegli formato: `[1] MP4`
-5. Scegli qualità: `[2] HIGH (1080p)`
-6. Il file viene salvato in `downloads/<piattaforma>/`
+1. Run: `./social_downloader`
+2. Select `[1] VIDEO`
+3. Paste URL (YouTube, Facebook, Instagram, or TikTok)
+4. Select format: `[1] MP4`
+5. Select quality: `[2] HIGH (1080p)`
+6. The file is saved in `downloads/<platform>/`
 
-### Esempio: Scaricare AUDIO in MP3 320kbps
+### Example: Download AUDIO in MP3 320kbps
 
-1. Avvia: `./social_downloader`
-2. Scegli `[2] AUDIO`
-3. Incolla URL
-4. Scegli formato: `[1] MP3`
-5. Scegli qualità: `[1] BEST (320kbps)`
-6. Download e conversione in corso
+1. Run: `./social_downloader`
+2. Select `[2] AUDIO`
+3. Paste URL
+4. Select format: `[1] MP3`
+5. Select quality: `[1] BEST (320kbps)`
+6. Download and conversion start automatically
 
-## 📁 Struttura Progetto
+## 📁 Project Structure
 
 ```
 .
 ├── src/
-│   └── social_downloader.c   # Codice sorgente
-├── docs/                     # Documentazione aggiuntiva
+│   └── social_downloader.c   # Source code
+├── docs/                     # Additional documentation
 │   ├── QUICK_START.md
 │   ├── CONTRIBUTING.md
 │   ├── CONTENTS.md
 │   ├── 00_START_HERE.txt
 │   └── FONT_FIX_NOTES.txt
 ├── Makefile                  # Linux/macOS build
-├── setup.sh                  # Setup Linux/macOS
-├── setup.bat                 # Setup Windows
-├── config.conf               # Configurazione opzionale
-├── README.md                 # Pagina principale
-├── WINDOWS.md                # Guida Windows
-├── LINUX.md                  # Guida Linux (Debian/Ubuntu/Fedora/Arch)
-├── MACOS.md                  # Guida macOS
-└── downloads/                # Cartella download (per piattaforma)
+├── setup.sh                  # Linux/macOS setup script
+├── setup.bat                 # Windows setup script
+├── config.conf               # Optional configuration
+├── README.md                 # Main page
+├── WINDOWS.md                # Windows guide
+├── LINUX.md                  # Linux guide (Debian/Ubuntu/Fedora/Arch)
+├── MACOS.md                  # macOS guide
+└── downloads/                # Download folder (by platform)
     ├── youtube/
     ├── facebook/
     ├── instagram/
     └── tiktok/
 ```
 
-## 🛠️ Personalizzazioni
+## 🛠️ Customization
 
-### Cambiare cartella download
-Modifica in `src/social_downloader.c`:
+### Change download directory
+Edit `src/social_downloader.c`:
 ```c
-#define DOWNLOADS_DIR "mia_cartella"
+#define DOWNLOADS_DIR "my_folder"
 ```
 
-### Aggiungere nuovi formati
-1. Aggiungi enum in `src/social_downloader.c`:
+### Add new formats
+1. Add an enum entry in `src/social_downloader.c`:
 ```c
 typedef enum {
     VIDEO_NEW_FORMAT = 5,
 } VideoFormatChoice;
 ```
 
-2. Aggiorna funzioni:
+2. Update the extension helper function:
 ```c
 const char* get_video_extension(VideoFormatChoice choice) {
     case VIDEO_NEW_FORMAT: return "mkv";
@@ -164,16 +162,16 @@ const char* get_video_extension(VideoFormatChoice choice) {
 ### "yt-dlp not found"
 ```bash
 pip install -U yt-dlp
-# oppure
+# or
 python -m pip install -U yt-dlp
 ```
 
 ### "ffmpeg not found"
 **Windows:**
 ```cmd
+winget install Gyan.FFmpeg
+REM or
 choco install ffmpeg
-REM oppure
-winget install ffmpeg
 ```
 
 **Linux (Ubuntu/Debian):**
@@ -181,17 +179,24 @@ winget install ffmpeg
 sudo apt-get install ffmpeg
 ```
 
+**Linux (Fedora):**
+```bash
+sudo dnf install ffmpeg
+# or from official Fedora repos:
+sudo dnf install ffmpeg-free
+```
+
 **macOS:**
 ```bash
 brew install ffmpeg
 ```
 
-### Errore di compilazione GCC
+### GCC compilation error
 **Windows:**
 ```cmd
+winget install BrechtSanders.WinLibs.POSIX.UCRT
+REM or
 choco install mingw
-REM oppure
-winget install mingw
 ```
 
 **Linux:**
@@ -204,34 +209,34 @@ sudo apt-get install build-essential
 xcode-select --install
 ```
 
-### Permessi file (Linux/macOS)
+### File permissions (Linux/macOS)
 ```bash
 chmod +x social_downloader
 chmod +x setup.sh
 ```
 
-## ⚡ Velocità Download
+## ⚡ Download Speed
 
-Dipende da:
-- Connessione internet
-- Qualità/formato scelto
-- Server della piattaforma (YouTube, Facebook, Instagram, TikTok)
-- Carico CPU (conversione audio)
+Depends on:
+- Internet connection
+- Selected quality/format
+- Platform servers (YouTube, Facebook, Instagram, TikTok)
+- CPU load (audio conversion)
 
-**Tempi medi:**
-- 720p MP4: 2-5 minuti
-- 1080p MP4: 5-10 minuti
-- MP3 320kbps: 1-3 minuti
+**Average times:**
+- 720p MP4: 2-5 minutes
+- 1080p MP4: 5-10 minutes
+- MP3 320kbps: 1-3 minutes
 
-## ⚠️ Note Legali e Disclaimer
+## ⚠️ Legal Notice & Disclaimer
 
-- **Uso personale ed educativo**: questo software è destinato esclusivamente ad uso personale ed educativo.
-- **Diritti d'autore**: scarica solo contenuti di tua proprietà, di pubblico dominio, con licenza Creative Commons o per i quali hai l'autorizzazione del titolare dei diritti. È vietata la redistribuzione o l'uso commerciale non autorizzato.
-- **Termini di Servizio (ToS)**: l'utente è responsabile del rispetto dei Termini di Servizio delle piattaforme supportate (YouTube, Facebook, Instagram, TikTok).
-- **Nessun aggiramento DRM**: questo strumento non aggira sistemi DRM, paywall o contenuti privati/protetti.
-- **Nessuna garanzia**: questo software è fornito "così com'è" ("as is"), senza garanzie di alcun tipo. L'autore non si assume responsabilità per usi impropri.
+- **Personal & educational use**: This software is intended strictly for personal and educational use.
+- **Copyright**: Only download content you own, public-domain material, Creative Commons / openly licensed media, or content for which you have the rights holder's permission. Unauthorized redistribution or commercial use is prohibited.
+- **Terms of Service (ToS)**: Users are responsible for complying with the Terms of Service of the supported platforms (YouTube, Facebook, Instagram, TikTok).
+- **No DRM bypass**: This tool does not bypass DRM, paywalls, or private/protected content.
+- **No warranty**: Provided "as is", without warranty of any kind. The author assumes no liability for misuse.
 
-## 🔗 Link Utili
+## 🔗 Useful Links
 
 - **yt-dlp**: https://github.com/yt-dlp/yt-dlp
 - **ffmpeg**: https://ffmpeg.org/
@@ -241,38 +246,37 @@ Dipende da:
 ## 📝 Changelog
 
 ### v2.1
-- Rinomina progetto in **Social Media Downloader** (`social_downloader`)
-- Integrazione **Facebook**, **Instagram** e **TikTok** oltre a **YouTube**
-- Rilevamento automatico della piattaforma dall'URL
-- Sottocartelle dedicate in `downloads/` per ciascun social
-- Riorganizzazione progetto (`src/` e `docs/`)
+- Renamed project to **Social Media Downloader** (`social_downloader`)
+- Added **Facebook**, **Instagram**, and **TikTok** support alongside **YouTube**
+- Added automatic platform detection from URL
+- Added per-platform subfolders under `downloads/`
+- Reorganized project layout (`src/` and `docs/`)
 
 ### v2.0
 - Cross-platform support (Windows/Linux/macOS)
-- Menu annidati con persistenza
-- Molteplici formati video e audio
-- Controllo qualità/risoluzione
-- Setup automatico dipendenze
-- UI migliorata con grafici
+- Persistent nested menus
+- Multiple video and audio formats
+- Quality/resolution selection
+- Automated dependency setup
+- Improved UI
 
 ### v1.0
-- Base iniziale
-- Download VIDEO (MP4)
-- Download AUDIO (M4A)
-- Download AUDIO in MP3
+- Initial release
+- VIDEO download (MP4)
+- AUDIO download (M4A)
+- AUDIO download (MP3)
 
-## 📄 Licenza
+## 📄 License
 
-Fornito "così com'è" per scopi educativi e personali.
+Provided "as is" for educational and personal purposes.
 
-## 🤝 Supporto
+## 🤝 Support
 
-Per problemi:
-1. Controlla prerequisiti: `python --version`, `ffmpeg -version`
-2. Vedi sezione Troubleshooting
-3. Visita repository yt-dlp: https://github.com/yt-dlp/yt-dlp/issues
+If you run into issues:
+1. Check prerequisites: `python --version`, `ffmpeg -version`
+2. See the Troubleshooting section above
+3. Check the yt-dlp repository: https://github.com/yt-dlp/yt-dlp/issues
 
 ---
 
-Creato con ❤️ in C | v2.1 🚀
-
+Built with ❤️ in C | v2.1 🚀

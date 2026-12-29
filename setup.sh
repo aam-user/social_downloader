@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # 🚀 Cross-Platform Setup Script for Social Media Downloader
-# Works on: Linux, macOS, Cygwin
+# Works on: Linux, macOS, WSL
 
 echo ""
 echo "  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓"
@@ -12,13 +12,13 @@ echo ""
 
 # Detect OS
 OS_TYPE=$(uname -s)
-echo "  🔍 Rilevato: $OS_TYPE"
+echo "  🔍 Detected: $OS_TYPE"
 echo ""
 
 # Check Python
-echo "  ⏳ Verifica Python3..."
+echo "  ⏳ Checking Python3..."
 if ! command -v python3 &> /dev/null; then
-    echo "  ❌ Python3 non trovato. Installazione..."
+    echo "  ❌ Python3 not found. Installing..."
     if [[ "$OS_TYPE" == "Darwin" ]]; then
         brew install python3
     elif [[ "$OS_TYPE" == "Linux" ]]; then
@@ -31,36 +31,34 @@ if ! command -v python3 &> /dev/null; then
         fi
     fi
 else
-    echo "  ✅ Python3 trovato: $(python3 --version)"
+    echo "  ✅ Python3 found: $(python3 --version)"
 fi
 echo ""
 
 # Install yt-dlp
-echo "  ⏳ Installazione di yt-dlp..."
+echo "  ⏳ Installing yt-dlp..."
 pip3 install -U yt-dlp
 if [ $? -eq 0 ]; then
-    echo "  ✅ yt-dlp installato"
+    echo "  ✅ yt-dlp installed"
 else
-    echo "  ⚠️  Errore nell'installazione di yt-dlp"
+    echo "  ⚠️  Error installing yt-dlp"
 fi
 echo ""
 
 # Install ffmpeg
-echo "  ⏳ Verifica di ffmpeg..."
+echo "  ⏳ Checking ffmpeg..."
 if ! command -v ffmpeg &> /dev/null; then
-    echo "  ❌ ffmpeg non trovato. Installazione..."
+    echo "  ❌ ffmpeg not found. Installing..."
     
     if [[ "$OS_TYPE" == "Darwin" ]]; then
-        # macOS
         if command -v brew &> /dev/null; then
             brew install ffmpeg
-            echo "  ✅ ffmpeg installato via Homebrew"
+            echo "  ✅ ffmpeg installed via Homebrew"
         else
-            echo "  ⚠️  Installa Homebrew da https://brew.sh/"
+            echo "  ⚠️  Please install Homebrew from https://brew.sh/"
             exit 1
         fi
     elif [[ "$OS_TYPE" == "Linux" ]]; then
-        # Linux
         if command -v apt-get &> /dev/null; then
             sudo apt-get update && sudo apt-get install -y ffmpeg
         elif command -v dnf &> /dev/null; then
@@ -68,17 +66,17 @@ if ! command -v ffmpeg &> /dev/null; then
         elif command -v pacman &> /dev/null; then
             sudo pacman -S ffmpeg
         fi
-        echo "  ✅ ffmpeg installato"
+        echo "  ✅ ffmpeg installed"
     fi
 else
-    echo "  ✅ ffmpeg già installato: $(ffmpeg -version | head -n 1)"
+    echo "  ✅ ffmpeg already installed: $(ffmpeg -version | head -n 1)"
 fi
 echo ""
 
 # Check GCC
-echo "  ⏳ Verifica GCC..."
+echo "  ⏳ Checking GCC..."
 if ! command -v gcc &> /dev/null; then
-    echo "  ❌ GCC non trovato. Installazione..."
+    echo "  ❌ GCC not found. Installing..."
     if [[ "$OS_TYPE" == "Darwin" ]]; then
         xcode-select --install
     elif [[ "$OS_TYPE" == "Linux" ]]; then
@@ -89,27 +87,26 @@ if ! command -v gcc &> /dev/null; then
         fi
     fi
 else
-    echo "  ✅ GCC trovato: $(gcc --version | head -n 1)"
+    echo "  ✅ GCC found: $(gcc --version | head -n 1)"
 fi
 echo ""
 
 # Compile
-echo "  ⏳ Compilazione del programma..."
+echo "  ⏳ Compiling program..."
 make clean 2>/dev/null
 make
 if [ $? -eq 0 ]; then
-    echo "  ✅ Compilazione completata!"
+    echo "  ✅ Compilation complete!"
 else
-    echo "  ⚠️  Errore di compilazione"
+    echo "  ⚠️  Compilation error"
     exit 1
 fi
 echo ""
 
-echo "  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓"
-echo "  ┃      ✨ Setup completato! 🎉            ┃"
-echo "  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛"
+echo "  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓"
+echo "  ┃      ✨ Setup complete! 🎉               ┃"
+echo "  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛"
 echo ""
-echo "  🚀 Avvia con: ./social_downloader"
-echo "  📁 I download verranno salvati in: ./downloads/"
+echo "  🚀 Run with: ./social_downloader"
+echo "  📁 Downloads will be saved in: ./downloads/"
 echo ""
-

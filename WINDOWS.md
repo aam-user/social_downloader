@@ -1,19 +1,19 @@
-# Guida per Windows
+# Windows Guide
 
-Guida passo-passo per installare, compilare ed eseguire **Social Media Downloader** su Windows (10 / 11).
+Step-by-step guide to install, compile, and run **Social Media Downloader** on Windows (10 / 11).
 
-## Cosa devi scaricare
+## What You Need to Download
 
-1. **Python 3** (include `pip`)
-2. **yt-dlp** (installato automaticamente da `setup.bat` tramite `pip`)
-3. **ffmpeg** (per unire video/audio e convertire i formati)
-4. **GCC (MinGW-w64)** (per compilare `src\social_downloader.c`)
+1. **Python 3** (includes `pip`)
+2. **yt-dlp** (automatically installed by `setup.bat` via `pip`)
+3. **ffmpeg** (used to merge video/audio streams and convert formats)
+4. **GCC (MinGW-w64)** (used to compile `src\social_downloader.c`)
 
 ---
 
-## Installazione rapida (consigliata)
+## Quick Installation (Recommended)
 
-Apri **Prompt dei comandi** o **PowerShell** e installa i prerequisiti con `winget`:
+Open **Command Prompt** or **PowerShell** and install the prerequisites using `winget`:
 
 ```cmd
 winget install Python.Python.3.12
@@ -21,21 +21,21 @@ winget install Gyan.FFmpeg
 winget install BrechtSanders.WinLibs.POSIX.UCRT
 ```
 
-*(In alternativa, se usi Chocolatey: `choco install python ffmpeg mingw -y`)*
+*(Alternatively, with Chocolatey: `choco install python ffmpeg mingw -y`)*
 
-Chiudi e riapri il terminale per aggiornare il `PATH`, poi entra nella cartella del progetto ed esegui:
+Close and reopen your terminal so `PATH` updates take effect, then navigate to the project folder and run:
 
 ```cmd
 setup.bat
 ```
 
-Lo script installa/aggiorna `yt-dlp`, verifica `ffmpeg` e `gcc`, e compila `social_downloader.exe`.
+The script installs/updates `yt-dlp`, verifies `ffmpeg` and `gcc`, and compiles `social_downloader.exe`.
 
 ---
 
-## Compilazione manuale
+## Manual Compilation
 
-Se hai già `gcc`, `python` e `ffmpeg` installati:
+If you already have `gcc`, `python`, and `ffmpeg` installed:
 
 ```cmd
 pip install -U yt-dlp
@@ -44,13 +44,13 @@ gcc -Wall -Wextra -std=c99 -O2 -o social_downloader.exe src\social_downloader.c
 
 ---
 
-## Avvio
+## Running
 
 ```cmd
 social_downloader.exe
 ```
 
-I file scaricati vengono salvati in:
+Downloaded files are saved under:
 - `downloads\youtube\`
 - `downloads\facebook\`
 - `downloads\instagram\`
@@ -58,7 +58,7 @@ I file scaricati vengono salvati in:
 
 ---
 
-## Risoluzione problemi comuni
+## Common Troubleshooting
 
-- **`python` o `gcc` o `ffmpeg` non riconosciuto**: riavvia il terminale dopo l'installazione o verifica che siano presenti nelle variabili d'ambiente (`PATH`).
-- **Errore di download su Instagram/Facebook**: assicurati che il contenuto sia pubblico e aggiorna `yt-dlp` con `pip install -U yt-dlp`.
+- **`python`, `gcc`, or `ffmpeg` not recognized**: restart your terminal after installation or verify they are in your system `PATH`.
+- **Download errors on Instagram/Facebook**: make sure the content is public and update `yt-dlp` with `pip install -U yt-dlp`.

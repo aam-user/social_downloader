@@ -1,18 +1,18 @@
-# Guida per macOS
+# macOS Guide
 
-Guida passo-passo per installare, compilare ed eseguire **Social Media Downloader** su macOS (Apple Silicon e Intel).
+Step-by-step guide to install, compile, and run **Social Media Downloader** on macOS (Apple Silicon and Intel).
 
-## Cosa devi scaricare
+## What You Need to Download
 
-1. **Homebrew** (consigliato per installare le dipendenze)
-2. **Xcode Command Line Tools** (include `gcc`/`clang` e `make`)
-3. **Python 3**, **yt-dlp** e **ffmpeg**
+1. **Homebrew** (recommended for installing dependencies)
+2. **Xcode Command Line Tools** (includes `gcc`/`clang` and `make`)
+3. **Python 3**, **yt-dlp**, and **ffmpeg**
 
 ---
 
-## Installazione automatica (consigliata)
+## Automated Installation (Recommended)
 
-Se hai già [Homebrew](https://brew.sh/) installato, apri il Terminale nella cartella del progetto ed esegui:
+If you already have [Homebrew](https://brew.sh/) installed, open Terminal in the project folder and run:
 
 ```bash
 chmod +x setup.sh
@@ -21,17 +21,17 @@ chmod +x setup.sh
 
 ---
 
-## Installazione manuale
+## Manual Installation
 
-1. Installa gli strumenti di compilazione Apple:
+1. Install Apple's compiler tools:
    ```bash
    xcode-select --install
    ```
-2. Installa Python e ffmpeg con Homebrew:
+2. Install Python and ffmpeg via Homebrew:
    ```bash
    brew install python3 ffmpeg
    ```
-3. Installa `yt-dlp` e compila il programma:
+3. Install `yt-dlp` and compile the program:
    ```bash
    pip3 install -U yt-dlp
    make
@@ -39,13 +39,13 @@ chmod +x setup.sh
 
 ---
 
-## Avvio
+## Running
 
 ```bash
 ./social_downloader
 ```
 
-I file scaricati vengono salvati in:
+Downloaded files are saved under:
 - `downloads/youtube/`
 - `downloads/facebook/`
 - `downloads/instagram/`

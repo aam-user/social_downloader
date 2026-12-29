@@ -1,30 +1,30 @@
-# Guida per Linux (Debian / Ubuntu / Fedora / Arch)
+# Linux Guide (Debian / Ubuntu / Fedora / Arch)
 
-Guida passo-passo per installare, compilare ed eseguire **Social Media Downloader** su Linux.
+Step-by-step guide to install, compile, and run **Social Media Downloader** on Linux.
 
-## Cosa devi scaricare
+## What You Need to Download
 
-1. **Python 3** e **pip**
-2. **yt-dlp** (installato automaticamente da `setup.sh` tramite `pip3`)
-3. **ffmpeg** (per unire video/audio e convertire i formati)
-4. **GCC** e **make** (per compilare `src/social_downloader.c`)
+1. **Python 3** and **pip**
+2. **yt-dlp** (automatically installed by `setup.sh` via `pip3`)
+3. **ffmpeg** (used to merge video/audio streams and convert formats)
+4. **GCC** and **make** (used to compile `src/social_downloader.c`)
 
 ---
 
-## Installazione automatica (consigliata)
+## Automated Installation (Recommended)
 
-Apri il terminale nella cartella del progetto ed esegui:
+Open a terminal in the project folder and run:
 
 ```bash
 chmod +x setup.sh
 ./setup.sh
 ```
 
-Lo script rileva il gestore pacchetti (`apt-get`, `dnf` o `pacman`), installa le dipendenze, aggiorna `yt-dlp` e compila `./social_downloader`.
+The script detects your package manager (`apt-get`, `dnf`, or `pacman`), installs dependencies, updates `yt-dlp`, and compiles `./social_downloader`.
 
 ---
 
-## Installazione manuale per distribuzione
+## Manual Installation by Distribution
 
 ### Debian / Ubuntu / Linux Mint (`apt`)
 ```bash
@@ -37,9 +37,9 @@ make
 ### Fedora (`dnf`)
 ```bash
 sudo dnf install -y python3 python3-pip gcc make
-# Se hai RPM Fusion abilitato:
+# If RPM Fusion is enabled:
 sudo dnf install -y ffmpeg
-# Oppure, dai repository ufficiali Fedora:
+# Or from official Fedora repositories:
 sudo dnf install -y ffmpeg-free
 
 pip3 install -U yt-dlp
@@ -55,13 +55,13 @@ make
 
 ---
 
-## Avvio
+## Running
 
 ```bash
 ./social_downloader
 ```
 
-I file scaricati vengono salvati in:
+Downloaded files are saved under:
 - `downloads/youtube/`
 - `downloads/facebook/`
 - `downloads/instagram/`
@@ -69,7 +69,7 @@ I file scaricati vengono salvati in:
 
 ---
 
-## Risoluzione problemi comuni
+## Common Troubleshooting
 
-- **`pip3: error: externally-managed-environment`** (su Debian/Ubuntu/Fedora recenti): installa `yt-dlp` con `pipx install yt-dlp` oppure `pip3 install --user --break-system-packages -U yt-dlp` (o tramite pacchetto di sistema `sudo apt install yt-dlp` / `sudo dnf install yt-dlp`).
-- **Errore di download**: aggiorna `yt-dlp` all'ultima versione prima di riprovare.
+- **`pip3: error: externally-managed-environment`** (on newer Debian/Ubuntu/Fedora): install `yt-dlp` using `pipx install yt-dlp`, `pip3 install --user --break-system-packages -U yt-dlp`, or your distro package (`sudo apt install yt-dlp` / `sudo dnf install yt-dlp`).
+- **Download error**: update `yt-dlp` to the latest version before retrying.
