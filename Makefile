@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c99 -O2
 TARGET = social_downloader
-SRC = src/social_downloader.c
+SRC = src/social_downloader.c src/tui.c
 OBJ = $(SRC:.c=.o)
 
 # Platform detection
@@ -25,9 +25,9 @@ $(TARGET): $(OBJ)
 	$(CC) $(CFLAGS) -o $(TARGET) $(OBJ)
 	@echo "✅ Build complete: $(TARGET)"
 
-$(OBJ): $(SRC)
-	@echo "📝 Compiling..."
-	$(CC) $(CFLAGS) -c $(SRC) -o $(OBJ)
+src/%.o: src/%.c src/tui.h
+	@echo "📝 Compiling $<..."
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	@echo "🧹 Cleaning..."
