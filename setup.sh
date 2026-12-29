@@ -1,13 +1,13 @@
 #!/bin/bash
 
-# 🚀 Cross-Platform Setup Script for YouTube Downloader
+# 🚀 Cross-Platform Setup Script for Social Media Downloader
 # Works on: Linux, macOS, Cygwin
 
 echo ""
-echo "  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓"
-echo "  ┃  🎥 YouTube Downloader - Setup           ┃"
-echo "  ┃     Linux / macOS / WSL                 ┃"
-echo "  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛"
+echo "  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓"
+echo "  ┃  🎥 Social Media Downloader - Setup      ┃"
+echo "  ┃     Linux / macOS / WSL                  ┃"
+echo "  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛"
 echo ""
 
 # Detect OS
@@ -109,7 +109,7 @@ echo "  ┏━━━━━━━━━━━━━━━━━━━━━━━
 echo "  ┃      ✨ Setup completato! 🎉            ┃"
 echo "  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛"
 echo ""
-echo "  🚀 Avvia con: ./youtube_downloader"
+echo "  🚀 Avvia con: ./social_downloader"
 echo "  📁 I download verranno salvati in: ./downloads/"
 echo ""
 

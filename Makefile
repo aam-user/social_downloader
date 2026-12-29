@@ -1,19 +1,19 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c99 -O2
-TARGET = youtube_downloader
-SRC = youtube_downloader.c
+TARGET = social_downloader
+SRC = src/social_downloader.c
 OBJ = $(SRC:.c=.o)
 
 # Platform detection
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S),Linux)
-    TARGET := youtube_downloader
+    TARGET := social_downloader
 endif
 ifeq ($(UNAME_S),Darwin)
-    TARGET := youtube_downloader
+    TARGET := social_downloader
 endif
 ifeq ($(OS),Windows_NT)
-    TARGET := youtube_downloader.exe
+    TARGET := social_downloader.exe
 endif
 
 .PHONY: all clean setup help
@@ -27,11 +27,11 @@ $(TARGET): $(OBJ)
 
 $(OBJ): $(SRC)
 	@echo "📝 Compiling..."
-	$(CC) $(CFLAGS) -c $(SRC)
+	$(CC) $(CFLAGS) -c $(SRC) -o $(OBJ)
 
 clean:
 	@echo "🧹 Pulizia..."
-	rm -f $(OBJ) $(TARGET) youtube_downloader.exe
+	rm -f $(OBJ) $(TARGET) social_downloader.exe
 	@echo "✅ Pulizia completata"
 
 setup:
@@ -43,9 +43,9 @@ else
 endif
 
 help:
-	@echo "╔════════════════════════════════════════╗"
-	@echo "║   YouTube Downloader v2.0 - Makefile   ║"
-	@echo "╚════════════════════════════════════════╝"
+	@echo "╔══════════════════════════════════════════╗"
+	@echo "║  Social Media Downloader v2.1 - Makefile ║"
+	@echo "╚══════════════════════════════════════════╝"
 	@echo ""
 	@echo "Targets disponibili:"
 	@echo "  make               - Compila il programma"
@@ -54,8 +54,8 @@ help:
 	@echo "  make help          - Mostra questo aiuto"
 	@echo ""
 	@echo "Uso rapido:"
-	@echo "  make               # Build"
-	@echo "  ./youtube_downloader # Esegui (Linux/macOS)"
-	@echo "  youtube_downloader.exe # Esegui (Windows)"
+	@echo "  make                 # Build"
+	@echo "  ./social_downloader  # Esegui (Linux/macOS)"
+	@echo "  social_downloader.exe # Esegui (Windows)"
 	@echo ""
 

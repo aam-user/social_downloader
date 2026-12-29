@@ -1,17 +1,18 @@
-# YouTube Downloader v2.0 - Cross-Platform Edition
+# Social Media Downloader v2.1 - Cross-Platform Edition
 
-🎥 Una moderna app CLI in C per scaricare video e audio da YouTube con supporto multipiattaforma.
+🎥 Una moderna app CLI in C per scaricare video e audio da **YouTube**, **Facebook**, **Instagram** e **TikTok** con supporto multipiattaforma.
 
-## ✨ Novità nella v2.0
+## ✨ Novità nella v2.1
 
+- ✅ **Multipiattaforma social**: Supporto per **YouTube**, **Facebook**, **Instagram** e **TikTok**
+- ✅ **Rilevamento automatico dall'URL**: Riconosce il social dal link incollato
+- ✅ **Organizzazione automatica**: Salva i file in `downloads/youtube/`, `downloads/facebook/`, `downloads/instagram/`, `downloads/tiktok/`
 - ✅ **Cross-platform**: Windows, Linux, macOS
 - ✅ **Installazione automatica**: Download automatico di yt-dlp e ffmpeg
-- ✅ **Menu annidati** con navigazione persistente
 - ✅ **Molteplici formati**:
   - 🎬 Video: MP4, WEBM, AVI, MOV
   - 🎵 Audio: MP3, M4A, WAV, OPUS, FLAC
 - ✅ **Controllo qualità/risoluzione**: BEST, HIGH, MEDIUM, LOW
-- ✅ **UI migliorata**: Box grafici, emoji, colori
 
 ## 🎯 Funzionalità
 
@@ -32,18 +33,26 @@
 
 ## 📋 Prerequisiti
 
-### Windows
+## 📋 Guide per Sistema Operativo
+
+Scegli la guida per il tuo sistema operativo (cosa scaricare, come installare e come avviare):
+
+- 🪟 **[Windows](WINDOWS.md)** — Guida completa (`winget` / `choco`, `setup.bat`, `social_downloader.exe`)
+- 🐧 **[Linux (Debian / Ubuntu / Fedora / Arch)](LINUX.md)** — Guida completa (`apt` / `dnf` / `pacman`, `setup.sh`, `./social_downloader`)
+- 🍎 **[macOS](MACOS.md)** — Guida completa (Homebrew, Xcode Tools, `setup.sh`, `./social_downloader`)
+
+### Avvio rapido
+
+#### Windows
 ```cmd
 setup.bat
 ```
-Auto-installa: Python3, yt-dlp, ffmpeg, GCC
 
-### Linux / macOS
+#### Linux / macOS
 ```bash
 chmod +x setup.sh
 ./setup.sh
 ```
-Auto-installa: Python3, yt-dlp, ffmpeg, GCC
 
 ## 🔧 Compilazione Manuale
 
@@ -55,19 +64,19 @@ make
 
 ### Windows
 ```cmd
-gcc -Wall -Wextra -std=c99 -o youtube_downloader.exe youtube_downloader.c
+gcc -Wall -Wextra -std=c99 -O2 -o social_downloader.exe src\social_downloader.c
 ```
 
 ## 🚀 Utilizzo
 
 ### Linux/macOS
 ```bash
-./youtube_downloader
+./social_downloader
 ```
 
 ### Windows
 ```cmd
-youtube_downloader.exe
+social_downloader.exe
 ```
 
 ## 📊 Flusso di Utilizzo
@@ -84,16 +93,16 @@ youtube_downloader.exe
 
 ### Esempio: Scaricare VIDEO in 1080p
 
-1. Avvia: `./youtube_downloader`
+1. Avvia: `./social_downloader`
 2. Scegli `[1] VIDEO`
-3. Incolla URL
+3. Incolla URL (YouTube, Facebook, Instagram o TikTok)
 4. Scegli formato: `[1] MP4`
 5. Scegli qualità: `[2] HIGH (1080p)`
-6. Download inizia automaticamente
+6. Il file viene salvato in `downloads/<piattaforma>/`
 
 ### Esempio: Scaricare AUDIO in MP3 320kbps
 
-1. Avvia: `./youtube_downloader`
+1. Avvia: `./social_downloader`
 2. Scegli `[2] AUDIO`
 3. Incolla URL
 4. Scegli formato: `[1] MP3`
@@ -104,26 +113,39 @@ youtube_downloader.exe
 
 ```
 .
-├── youtube_downloader.c    # Codice sorgente
-├── Makefile               # Linux/macOS build
-├── Makefile.win          # Riferimento Windows
-├── setup.sh              # Setup Linux/macOS
-├── setup.bat             # Setup Windows
-├── README.md             # Questo file
-├── QUICK_START.md        # Guida rapida
-└── downloads/            # Cartella download
+├── src/
+│   └── social_downloader.c   # Codice sorgente
+├── docs/                     # Documentazione aggiuntiva
+│   ├── QUICK_START.md
+│   ├── CONTRIBUTING.md
+│   ├── CONTENTS.md
+│   ├── 00_START_HERE.txt
+│   └── FONT_FIX_NOTES.txt
+├── Makefile                  # Linux/macOS build
+├── setup.sh                  # Setup Linux/macOS
+├── setup.bat                 # Setup Windows
+├── config.conf               # Configurazione opzionale
+├── README.md                 # Pagina principale
+├── WINDOWS.md                # Guida Windows
+├── LINUX.md                  # Guida Linux (Debian/Ubuntu/Fedora/Arch)
+├── MACOS.md                  # Guida macOS
+└── downloads/                # Cartella download (per piattaforma)
+    ├── youtube/
+    ├── facebook/
+    ├── instagram/
+    └── tiktok/
 ```
 
 ## 🛠️ Personalizzazioni
 
 ### Cambiare cartella download
-Modifica in `youtube_downloader.c`:
+Modifica in `src/social_downloader.c`:
 ```c
 #define DOWNLOADS_DIR "mia_cartella"
 ```
 
 ### Aggiungere nuovi formati
-1. Aggiungi enum in `youtube_downloader.c`:
+1. Aggiungi enum in `src/social_downloader.c`:
 ```c
 typedef enum {
     VIDEO_NEW_FORMAT = 5,
@@ -184,7 +206,7 @@ xcode-select --install
 
 ### Permessi file (Linux/macOS)
 ```bash
-chmod +x youtube_downloader
+chmod +x social_downloader
 chmod +x setup.sh
 ```
 
@@ -217,6 +239,13 @@ Dipende da:
 
 ## 📝 Changelog
 
+### v2.1
+- Rinomina progetto in **Social Media Downloader** (`social_downloader`)
+- Integrazione **Facebook**, **Instagram** e **TikTok** oltre a **YouTube**
+- Rilevamento automatico della piattaforma dall'URL
+- Sottocartelle dedicate in `downloads/` per ciascun social
+- Riorganizzazione progetto (`src/` e `docs/`)
+
 ### v2.0
 - Cross-platform support (Windows/Linux/macOS)
 - Menu annidati con persistenza
@@ -244,5 +273,5 @@ Per problemi:
 
 ---
 
-Creato con ❤️ in C | v2.0 🚀
+Creato con ❤️ in C | v2.1 🚀
 

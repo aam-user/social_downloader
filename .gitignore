@@ -5,10 +5,10 @@
 *.obj
 
 # Build artifacts
-youtube_downloader
-youtube_downloader.exe
-yt_downloader_v2.exe
-youtube_downloader.o
+social_downloader
+social_downloader.exe
+src/*.o
+nul
 
 # IDE and Editor
 .vscode/

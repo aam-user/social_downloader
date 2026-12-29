@@ -1,14 +1,14 @@
 @echo off
-REM 🎥 YouTube Downloader v2.0 - Setup Script for Windows
+REM 🎥 Social Media Downloader v2.1 - Setup Script for Windows
 REM Auto-installs all dependencies: yt-dlp, ffmpeg, Python3
 
 setlocal enabledelayedexpansion
 cls
 
 echo.
-echo   ╔════════════════════════════════════════╗
-echo   ║  🎥 YouTube Downloader - Setup Windows ║
-echo   ╚════════════════════════════════════════╝
+echo   ╔══════════════════════════════════════════╗
+echo   ║  🎥 Social Media Downloader - Windows    ║
+echo   ╚══════════════════════════════════════════╝
 echo.
 
 REM Check Python
@@ -80,10 +80,10 @@ echo.
 
 REM Compile
 echo   ⏳ Compilazione del programma...
-if exist youtube_downloader.exe (
-    del youtube_downloader.exe
+if exist social_downloader.exe (
+    del social_downloader.exe
 )
-gcc -Wall -Wextra -std=c99 -o youtube_downloader.exe youtube_downloader.c >nul 2>&1
+gcc -Wall -Wextra -std=c99 -O2 -o social_downloader.exe src\social_downloader.c >nul 2>&1
 if errorlevel 1 (
     echo   ❌ Errore di compilazione
     pause
@@ -97,7 +97,7 @@ echo   ╔═══════════════════════�
 echo   ║       ✨ Setup completato! 🎉         ║
 echo   ╚════════════════════════════════════════╝
 echo.
-echo   🚀 Avvia con: youtube_downloader.exe
+echo   🚀 Avvia con: social_downloader.exe
 echo   📁 I download saranno salvati in: downloads\
 echo.
 pause
