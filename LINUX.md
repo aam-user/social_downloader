@@ -13,9 +13,11 @@ Step-by-step guide to install, compile, and run **Social Media Downloader** on L
 
 ## Automated Installation (Recommended)
 
-Open a terminal in the project folder and run:
+Clone the repository, enter the folder, and run the setup script:
 
 ```bash
+git clone https://github.com/aam-user/social_downloader.git
+cd social_downloader
 chmod +x setup.sh
 ./setup.sh
 ```

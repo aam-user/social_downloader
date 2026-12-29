@@ -3,12 +3,12 @@
 ## 📂 File Inclusi
 
 ### 🔧 File Sorgente
-- **youtube_downloader.c** (6.2 KB)
+- **src/social_downloader.c** (6.2 KB)
   - Codice sorgente C
   - Interfaccia CLI intuitiva
   - Cross-platform (Windows/Linux/macOS)
 
-- **youtube_downloader.exe** (150 KB)
+- **social_downloader.exe** (150 KB)
   - Eseguibile compilato per Windows
   - Pronto all'uso
 
@@ -76,18 +76,18 @@
 ### Opzione 1: Uso Diretto (Windows)
 ```cmd
 setup.bat
-youtube_downloader.exe
+social_downloader.exe
 ```
 
 ### Opzione 2: Compilazione Manuale
 ```bash
 # Windows
-gcc -Wall -Wextra -std=c99 -o youtube_downloader.exe youtube_downloader.c
-youtube_downloader.exe
+gcc -Wall -Wextra -std=c99 -o social_downloader.exe src/social_downloader.c
+social_downloader.exe
 
 # Linux/macOS
-gcc -Wall -Wextra -std=c99 -o youtube_downloader youtube_downloader.c
-./youtube_downloader
+gcc -Wall -Wextra -std=c99 -o social_downloader src/social_downloader.c
+./social_downloader
 ```
 
 ### Opzione 3: Con Make (Linux/macOS)
@@ -95,7 +95,7 @@ gcc -Wall -Wextra -std=c99 -o youtube_downloader youtube_downloader.c
 chmod +x setup.sh
 ./setup.sh
 make
-./youtube_downloader
+./social_downloader
 ```
 
 ## 📋 Requisiti di Sistema
@@ -165,7 +165,7 @@ Storage: downloads/
 
 ## 🛠️ Personalizzazioni Facili
 
-Nel file `youtube_downloader.c`:
+Nel file `src/social_downloader.c`:
 
 ```c
 // Cambia cartella di download

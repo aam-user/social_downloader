@@ -9,8 +9,8 @@ Click the **Fork** button at the top right of the repository page.
 
 ### 2. Clone Your Fork
 ```bash
-git clone https://github.com/YOUR_USERNAME/yt-downloader-c.git
-cd yt-downloader-c
+git clone https://github.com/aam-user/social_downloader.git
+cd social_downloader
 ```
 
 ### 3. Create a Feature Branch
@@ -73,7 +73,7 @@ Found a bug? Want to suggest a feature? Open an issue!
 
 **Steps to reproduce:**
 1. Run setup.bat
-2. Run youtube_downloader.exe
+2. Run social_downloader.exe
 3. Select option [1] VIDEO
 4. Paste URL and press Enter
 

@@ -18,9 +18,9 @@ RESULT:
   ✅ BETTER COMPATIBILITY
 
 FILES:
-  - youtube_downloader.c     → Source code (FIXED)
+  - src/social_downloader.c     → Source code (FIXED)
   - yt_downloader_v2.exe     → Windows executable (FIXED - ASCII version)
-  - youtube_downloader.exe   → Old version (still has Unicode)
+  - social_downloader.exe   → Old version (still has Unicode)
 
 WHAT'S FIXED:
   ✅ Menu displays correctly on Windows Console
@@ -40,15 +40,15 @@ TO USE ON WINDOWS:
   Run: yt_downloader_v2.exe
   
   Or replace the old version:
-    1. Delete youtube_downloader.exe
-    2. Rename yt_downloader_v2.exe to youtube_downloader.exe
-    3. Run: youtube_downloader.exe
+    1. Delete social_downloader.exe
+    2. Rename yt_downloader_v2.exe to social_downloader.exe
+    3. Run: social_downloader.exe
 
 TO USE ON LINUX/MAC:
   Recompile with fixed source:
     make clean
     make
-    ./youtube_downloader
+    ./social_downloader
 
 EXAMPLE OUTPUT (NOW CORRECT):
   +==========================================+

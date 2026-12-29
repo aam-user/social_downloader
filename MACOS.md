@@ -12,9 +12,11 @@ Step-by-step guide to install, compile, and run **Social Media Downloader** on m
 
 ## Automated Installation (Recommended)
 
-If you already have [Homebrew](https://brew.sh/) installed, open Terminal in the project folder and run:
+If you already have [Homebrew](https://brew.sh/) installed, clone the repository and run the setup script:
 
 ```bash
+git clone https://github.com/aam-user/social_downloader.git
+cd social_downloader
 chmod +x setup.sh
 ./setup.sh
 ```

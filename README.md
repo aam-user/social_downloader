@@ -41,6 +41,12 @@ Choose the guide for your operating system (what to download, how to install, an
 
 ### Quick Start
 
+Clone the repository:
+```bash
+git clone https://github.com/aam-user/social_downloader.git
+cd social_downloader
+```
+
 #### Windows
 ```cmd
 setup.bat
@@ -238,6 +244,7 @@ Depends on:
 
 ## 🔗 Useful Links
 
+- **Repository**: https://github.com/aam-user/social_downloader
 - **yt-dlp**: https://github.com/yt-dlp/yt-dlp
 - **ffmpeg**: https://ffmpeg.org/
 - **Python**: https://www.python.org/

@@ -10,7 +10,7 @@ Welcome! This document tells you EXACTLY how to publish your project to GitHub.
 ================================================================================
 
 Core Files:
-  ✓ youtube_downloader.c      → Your source code (fixed version)
+  ✓ src/social_downloader.c      → Your source code (fixed version)
   ✓ yt_downloader_v2.exe      → Compiled Windows version
   ✓ README.md                 → Full documentation
   ✓ QUICK_START.md            → Quick guide
@@ -48,7 +48,7 @@ If you want JUST THE COMMANDS:
   🎯 REPOSITORY NAME (DECIDED)
 ================================================================================
 
-Name:           yt-downloader-c
+Name:           social_downloader
 Full Name:      YouTube Downloader CLI in C
 Description:    Modern cross-platform YouTube downloader CLI in C
 Visibility:     PUBLIC (anyone can see and use)
@@ -68,7 +68,7 @@ Why this name?
 STEP 1: Create on GitHub
 ─────────────────────────────────────────────────────────
 1. Go to: https://github.com/new
-2. Name: yt-downloader-c
+2. Name: social_downloader
 3. Description: Modern cross-platform YouTube downloader CLI in C
 4. Visibility: PUBLIC (checked)
 5. Click: Create repository
@@ -88,7 +88,7 @@ Open Command Prompt/PowerShell/Terminal in this folder and run:
 STEP 3: Push to GitHub
 ─────────────────────────────────────────────────────────
   git branch -M main
-  git remote add origin https://github.com/YOUR_USERNAME/yt-downloader-c.git
+  git remote add origin https://github.com/aam-user/social_downloader.git
   git push -u origin main
 
 (Replace YOUR_USERNAME with your actual GitHub username!)
@@ -107,7 +107,7 @@ git init
 git add .
 git commit -m "Initial commit: YouTube Downloader v2.0"
 git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/yt-downloader-c.git
+git remote add origin https://github.com/aam-user/social_downloader.git
 git push -u origin main
 
 
@@ -118,7 +118,7 @@ git init
 git add .
 git commit -m "Initial commit: YouTube Downloader v2.0"
 git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/yt-downloader-c.git
+git remote add origin https://github.com/aam-user/social_downloader.git
 git push -u origin main
 
 (Commands are the same on all platforms!)
@@ -129,10 +129,10 @@ git push -u origin main
 
 YOUR_USERNAME
 → Replace with your actual GitHub username
-→ Example: https://github.com/john-doe/yt-downloader-c.git
+→ Example: https://github.com/aam-user/social_downloader.git
 
 Then your repo will be at:
-→ https://github.com/john-doe/yt-downloader-c
+→ https://github.com/aam-user/social_downloader
 
 ================================================================================
   ✨ WHAT HAPPENS AFTER PUBLISHING
@@ -155,7 +155,7 @@ Your README.md will automatically display on the front page!
 
 After pushing to GitHub:
 
-1. Go to: https://github.com/YOUR_USERNAME/yt-downloader-c
+1. Go to: https://github.com/aam-user/social_downloader
 2. Click "About" (right side)
 3. Click "⚙️ Settings"
 4. Add these topics:
@@ -181,7 +181,7 @@ Documentation:
   📄 LICENSE             ← MIT License
 
 Code:
-  🔧 youtube_downloader.c
+  🔧 src/social_downloader.c
 
 Build:
   🔨 Makefile
@@ -293,7 +293,7 @@ Questions? Check the detailed guides or GitHub Help.
 Good luck! 🚀
 
 ================================================================================
-  Repository Name: yt-downloader-c
+  Repository Name: social_downloader
   Status: ✅ READY TO PUBLISH
   Estimated Time: 5 minutes
 ================================================================================

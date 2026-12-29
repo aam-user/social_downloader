@@ -13,6 +13,13 @@ Step-by-step guide to install, compile, and run **Social Media Downloader** on W
 
 ## Quick Installation (Recommended)
 
+Clone the repository:
+
+```cmd
+git clone https://github.com/aam-user/social_downloader.git
+cd social_downloader
+```
+
 Open **Command Prompt** or **PowerShell** and install the prerequisites using `winget`:
 
 ```cmd

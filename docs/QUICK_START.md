@@ -19,12 +19,12 @@ chmod +x setup.sh
 
 #### 🪟 Windows
 ```cmd
-youtube_downloader.exe
+social_downloader.exe
 ```
 
 #### 🐧 Linux / 🍎 macOS
 ```bash
-./youtube_downloader
+./social_downloader
 ```
 
 ---
@@ -199,7 +199,7 @@ gcc --version
 make
 
 # Windows
-gcc -Wall -Wextra -std=c99 -o youtube_downloader.exe youtube_downloader.c
+gcc -Wall -Wextra -std=c99 -o social_downloader.exe src/social_downloader.c
 ```
 
 ### Pulizia file compilati
@@ -340,10 +340,10 @@ R: Sì! Scarica multipli video/audio di seguito
 
 ```bash
 # Windows
-youtube_downloader.exe
+social_downloader.exe
 
 # Linux/macOS
-./youtube_downloader
+./social_downloader
 ```
 
 **Goditi il download! 🎬🎵**
@@ -351,5 +351,5 @@ youtube_downloader.exe
 ---
 
 📖 Per dettagli tecnici: `README.md`
-🔧 Per personalizzazioni: Vedi `youtube_downloader.c`
+🔧 Per personalizzazioni: Vedi `src/social_downloader.c`
 
